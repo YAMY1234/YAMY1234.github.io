@@ -100,14 +100,30 @@
           </h1>
           <p class="mt-7 text-lg md:text-xl text-white/75 leading-relaxed max-w-2xl">
             Senior Deep Learning Algorithm Engineer at <span class="text-white font-medium">NVIDIA</span>,
-            working on <span class="text-accent-400">SGLang</span> &amp; <span class="text-accent-400">TensorRT-LLM</span> —
-            delivering fast, stable, and correct LLM inference across GB200 / GB300 and Rubin.
+            contributing to frontier-model inference across <span class="text-accent-400">SGLang</span> &amp;
+            <span class="text-accent-400">TensorRT-LLM</span> — from <span class="whitespace-nowrap">Day-0 support</span> to distributed serving and GPU-runtime
+            optimization on GB200 / GB300 and Rubin.
           </p>
           <p class="mt-4 text-base text-white/55 max-w-2xl">
             Previously CMU INI &amp; Tongji CS. I care about the intersection of engineering, optimization, and research with real-world impact.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-3">
+          <div class="mt-7 grid grid-cols-3 gap-2 md:gap-3 max-w-2xl">
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 md:px-4">
+              <p class="text-xl md:text-2xl font-semibold text-white">5,958</p>
+              <p class="mt-1 text-[10px] md:text-xs text-white/50 leading-snug">input tok/s/GPU<br>Kimi K3 PP8</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 md:px-4">
+              <p class="text-xl md:text-2xl font-semibold text-white">4.9×</p>
+              <p class="mt-1 text-[10px] md:text-xs text-white/50 leading-snug">Mooncake<br>throughput</p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 md:px-4">
+              <p class="text-xl md:text-2xl font-semibold text-white">1,840</p>
+              <p class="mt-1 text-[10px] md:text-xs text-white/50 leading-snug">agents served<br>AA-AgentPerf</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
             <a href="https://github.com/YAMY1234" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-accent-400 hover:text-accent-400 transition text-sm">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.96 3.22 9.16 7.69 10.65.56.1.77-.24.77-.54v-1.9c-3.13.68-3.79-1.51-3.79-1.51-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.16.89-.25 1.85-.37 2.81-.38.96.01 1.92.13 2.81.38 2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.34.76 1.02.76 2.06v3.05c0 .3.2.65.78.54 4.46-1.49 7.68-5.69 7.68-10.65C23.25 5.48 18.27.5 12 .5z"/></svg>
               GitHub
@@ -178,33 +194,30 @@
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Contributing to <span class="text-white font-medium">Qwen3.8 Day-0 support and Rubin optimization</span> in SGLang —
-              DCP GQA KV-head mapping, PP Mamba-pool sizing, Mooncake staging buffers, prefill-memory fixes,
-              and FP8 / NVFP4, MTP, PP / DCP, and PD recipes for 8K / 1K serving.
+              <span class="text-white font-medium">Frontier-model Day-0 support:</span> contributing Qwen3.8 and Kimi K3
+              serving recipes across GB200 / GB300 and Rubin, including hybrid-attention and MoE workloads.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Delivering the <span class="text-white font-medium">Kimi K3 Day-0 and PP-prefill roadmap</span> —
-              deep chunked-PP prefill, KDA state transfer, PP×DCP layer mapping, overlapped P2P scheduling,
-              and integrated PP-prefill with TP / DCP decode for disaggregated serving.
+              <span class="text-white font-medium">Disaggregated serving:</span> delivering PP-prefill with TP / DCP decode
+              and KV / Mamba-state transfer; recent transport work reduced RDMA operations by about 1,000× and raised
+              Mooncake throughput by 4.9×.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Contributing to <span class="text-white font-medium">Qwen3.5 release stabilization and PD disaggregation</span> —
-              Mamba / GQA correctness, heterogeneous-TP KV and state transfer, GPU staging and ring allocation,
-              and NIXL / Mooncake transport improvements on GB200.
+              <span class="text-white font-medium">Agentic inference at scale:</span> improving AgentX and AA-AgentPerf
+              serving across SGLang and TensorRT-LLM, reaching up to 1,840 concurrent agents.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Working on <span class="text-white font-medium">agentic workload optimization</span> across SGLang AgentX
-              and AA-AgentPerf — pacing-correct clients, cache and state capacity, TP / DEP decode, PD serving,
-              and TensorRT-LLM&rsquo;s NVFP4 stack for large-scale agent workloads.
+              <span class="text-white font-medium">Elastic multi-model serving:</span> continuing Prism and kvcached,
+              combining virtualized GPU memory with SLO-aware scheduling for 50+ concurrent LLMs.
             </p>
           </div>
         </div>
@@ -216,7 +229,8 @@
   <section id="work" class="max-w-5xl mx-auto px-6 py-20 md:py-28">
     <div class="reveal">
       <p class="font-mono text-xs tracking-widest uppercase text-ink-700/60">03 — Selected Work</p>
-      <h2 class="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">Projects &amp; contributions</h2>
+      <h2 class="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">Selected systems impact</h2>
+      <p class="mt-3 text-ink-700/70 max-w-2xl">Representative results across model bring-up, distributed serving, agentic inference, and GPU memory systems.</p>
     </div>
 
     <div class="mt-12 grid md:grid-cols-2 gap-5">
@@ -232,9 +246,9 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to DCP GQA KV-head mapping, PP Mamba-pool sizing, Mooncake staging buffers, and prefill-memory fixes;
-          delivered FP8 / NVFP4, MTP, PP / DCP, and PD recipes reaching <strong>5,126 tok/s/GPU</strong> at 8K / 1K.
-          Rubin bring-up work delivered up to <strong>46.7% higher TPS/GPU than GB300</strong> at matched concurrency.
+          Day-0 recipes reached <strong>5,126 tok/s/GPU</strong> at 8K / 1K; Rubin delivered up to
+          <strong>46.7% higher TPS/GPU than GB300</strong> at matched concurrency. Contributions spanned KV mapping,
+          Mamba-pool sizing, staging buffers, FP8 / NVFP4, MTP, and PP / DCP serving.
         </p>
         <div class="mt-4 text-sm text-ink-900">LMSYS Day-0 blog →</div>
       </a>
@@ -250,9 +264,9 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to deep chunked-PP prefill, KDA state transfer, PP×DCP layer mapping, and overlapped P2P scheduling.
-          PP8 reached <strong>5,958 input tok/s/GPU</strong> while hiding <strong>91% of handoff latency</strong>;
-          integrated PP-prefill with TP / DCP decode for disaggregated serving.
+          PP8 reached <strong>5,958 input tok/s/GPU</strong> while hiding <strong>91% of handoff latency</strong>.
+          Contributions included deep chunked-PP prefill, KDA state transfer, PP×DCP layer mapping,
+          overlapped P2P scheduling, and TP / DCP decode integration.
         </p>
         <div class="mt-4 text-sm text-ink-900">LMSYS Day-0 blog →</div>
       </a>
@@ -268,9 +282,9 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to Mamba / GQA correctness and heterogeneous-TP KV / state transfer.
           GPU staging and ring allocation reduced RDMA operations by about <strong>1,000×</strong>, delivering
           <strong>4.9× Mooncake throughput</strong> and up to <strong>64% higher NIXL throughput</strong> on GB200.
+          The work also covered Mamba / GQA correctness and heterogeneous-TP state transfer.
         </p>
         <div class="mt-4 text-sm text-ink-900">SGLang v0.5.10 release →</div>
       </a>
@@ -286,9 +300,9 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to Qwen3.5 AgentX across pacing-correct clients, cache and state capacity, TP / DEP decode,
-          and PD serving; expanded the strict GB300 Pareto set from <strong>9 to 14 points</strong>.
-          Delivered TensorRT-LLM&rsquo;s NVFP4 stack for AA-AgentPerf at up to <strong>1,840 agents</strong>.
+          Expanded the strict GB300 AgentX Pareto set from <strong>9 to 14 points</strong> and delivered
+          TensorRT-LLM&rsquo;s AA-AgentPerf stack at up to <strong>1,840 agents</strong>. Contributions covered
+          client pacing, cache / state capacity, TP / DEP decode, PD serving, and NVFP4 execution.
         </p>
         <div class="mt-4 text-sm text-ink-900">AA-AgentPerf article →</div>
       </a>
@@ -304,8 +318,9 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Two-tier SLO-aware scheduler (global KV-pressure placement + GPU-local priority admission).
-          50+ LLMs concurrently on shared infra, <strong>2× cost reduction</strong> &amp; <strong>3.3× SLO attainment</strong>.
+          Served <strong>50+ LLMs</strong> concurrently on shared infrastructure with
+          <strong>2× lower cost</strong> and <strong>3.3× SLO attainment</strong>, using global KV-pressure placement
+          and GPU-local priority admission.
         </p>
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           <span class="text-ink-700/60">arXiv 2505.04021</span>
@@ -325,8 +340,8 @@
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          OS-style virtual memory for LLM KV caches. CUDA virtual-memory APIs decouple physical from virtual GPU memory,
-          enabling elastic allocation and cross-model cache sharing. Integrated with SGLang &amp; vLLM.
+          Reduced TTFT by <strong>2–28×</strong> on bursty workloads by decoupling virtual KV capacity from physical
+          GPU memory. CUDA VMM enables elastic allocation and cross-model cache sharing in SGLang and vLLM.
         </p>
         <div class="mt-4 flex flex-wrap gap-3 text-sm">
           <span class="text-ink-700/60">Apache 2.0</span>
@@ -334,36 +349,6 @@
           <span class="text-ink-900">ovg-project/kvcached →</span>
         </div>
       </a>
-
-      <!-- Card: Sim2Reason -->
-      <a href="https://sim2reason.github.io/" target="_blank" rel="noopener"
-         class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">CMU AI Common Sense Lab · 2024–</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Sim2Reason — Solving Physics Olympiad via RL on simulators</h3>
-          </div>
-          <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </div>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Procedurally generate MuJoCo scenes &amp; QA pairs through a DSL, then RL-finetune LLMs on synthetic supervision.
-          <strong>+10–15pp</strong> on IPhO Mechanics across model scales (Qwen2.5-32B: 19.8%→25.2%).
-          With Mihir Prabhudesai, Aryan Satpathy, Deepak Pathak, Katerina Fragkiadaki.
-        </p>
-        <div class="mt-4 flex gap-3 text-sm">
-          <span class="text-ink-900">sim2reason.github.io →</span>
-        </div>
-      </a>
-
-      <!-- Card: CorMulT -->
-      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">CMU ADMIS Lab · TAFFC&rsquo;25</span>
-        <h3 class="text-xl font-semibold tracking-tight">CorMulT — Modality correlation-aware Transformer</h3>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Semi-supervised model with modality-correlation contrastive learning for audio / image / text fusion.
-          Strong results on CMU-MOSEI. <em>First-author</em>, IEEE Transactions on Affective Computing 2025.
-        </p>
-      </div>
 
     </div>
   </section>
@@ -374,38 +359,57 @@
       <div class="grid md:grid-cols-3 gap-10 reveal">
         <div class="md:col-span-1">
           <p class="font-mono text-xs tracking-widest uppercase text-accent-400">04 — Publications</p>
-          <h2 class="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">Selected papers</h2>
+          <h2 class="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">Research highlights</h2>
+          <p class="mt-3 text-sm text-white/50">Systems research with concrete mechanisms, measured impact, and open artifacts.</p>
         </div>
-        <div class="md:col-span-2 space-y-8">
+        <div class="md:col-span-2 space-y-5">
 
-          <div class="border-l-2 border-accent-500/60 pl-5">
-            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">IEEE TAFFC · 2025</p>
-            <h3 class="mt-2 text-lg font-medium leading-snug">CorMulT: A Semi-supervised Modality Correlation-aware Multimodal Transformer for Sentiment Analysis</h3>
-            <p class="mt-2 text-sm text-white/60"><span class="text-white">Yangmin Li</span>, et al. &middot; IEEE Transactions on Affective Computing, 2025 &middot; <em>first author</em></p>
-          </div>
+          <a href="https://www.usenix.org/conference/osdi26/presentation/yu-shan" target="_blank" rel="noopener"
+             class="group block rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:border-accent-400/60 transition">
+            <div class="flex items-center justify-between gap-4">
+              <p class="text-xs font-mono uppercase tracking-widest text-accent-400">OSDI 2026 · Multi-LLM systems</p>
+              <span class="text-sm text-white/55 group-hover:text-accent-400 transition">Paper →</span>
+            </div>
+            <h3 class="mt-3 text-xl font-semibold leading-snug">Prism: Cost-Efficient Multi-LLM Serving via GPU Memory Ballooning</h3>
+            <p class="mt-3 text-sm text-white/65 leading-relaxed">A shared GPU should not strand memory behind fixed per-engine KV pools. Prism combines virtual-memory ballooning with two-tier SLO-aware admission.</p>
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              <div class="rounded-lg bg-black/20 px-3 py-3"><p class="text-lg font-semibold text-white">50+</p><p class="mt-1 text-[11px] text-white/45">LLMs served</p></div>
+              <div class="rounded-lg bg-black/20 px-3 py-3"><p class="text-lg font-semibold text-white">2×</p><p class="mt-1 text-[11px] text-white/45">lower cost</p></div>
+              <div class="rounded-lg bg-black/20 px-3 py-3"><p class="text-lg font-semibold text-white">3.3×</p><p class="mt-1 text-[11px] text-white/45">SLO attainment</p></div>
+            </div>
+          </a>
 
-          <div class="border-l-2 border-accent-500/60 pl-5">
-            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">CIKM · 2022</p>
-            <h3 class="mt-2 text-lg font-medium leading-snug">An Extreme Semi-Supervised Framework Based on Transformer for Network Intrusion Detection</h3>
-            <p class="mt-2 text-sm text-white/60"><span class="text-white">Yangmin Li</span>, et al. &middot; ACM CIKM 2022 &middot; <em>first author</em>
-              &middot; <a href="https://dl.acm.org/doi/10.1145/3511808.3557549" target="_blank" rel="noopener" class="link-underline text-white/80 hover:text-white">ACM DL</a>
-            </p>
-          </div>
+          <a href="https://sim2reason.github.io/" target="_blank" rel="noopener"
+             class="group block rounded-2xl border border-white/10 bg-white/[0.04] p-6 hover:border-accent-400/60 transition">
+            <div class="flex items-center justify-between gap-4">
+              <p class="text-xs font-mono uppercase tracking-widest text-accent-400">ICML 2026 · Reasoning with simulators</p>
+              <span class="text-sm text-white/55 group-hover:text-accent-400 transition">Project →</span>
+            </div>
+            <h3 class="mt-3 text-xl font-semibold leading-snug">Sim2Reason: Solving Physics Olympiad via RL on Physics Simulators</h3>
+            <p class="mt-3 text-sm text-white/65 leading-relaxed">A DSL-to-MuJoCo engine generates numeric, reverse, and symbolic QA for label-free RL, connecting symbolic reasoning with grounded physical dynamics.</p>
+            <div class="mt-5 grid grid-cols-2 gap-2">
+              <div class="rounded-lg bg-black/20 px-3 py-3"><p class="text-lg font-semibold text-white">+7 pp</p><p class="mt-1 text-[11px] text-white/45">IPhO accuracy</p></div>
+              <div class="rounded-lg bg-black/20 px-3 py-3"><p class="text-lg font-semibold text-white">Label-free</p><p class="mt-1 text-[11px] text-white/45">simulator-generated RL</p></div>
+            </div>
+          </a>
 
-          <div class="border-l-2 border-accent-500/60 pl-5">
-            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">Preprint · 2025</p>
-            <h3 class="mt-2 text-lg font-medium leading-snug">Prism: Unleashing GPU Sharing for Cost-Efficient Multi-LLM Serving</h3>
-            <p class="mt-2 text-sm text-white/60">With Sky Computing Lab &amp; LMSYS &middot;
-              <a href="https://arxiv.org/abs/2505.04021" target="_blank" rel="noopener" class="link-underline text-white/80 hover:text-white">arXiv 2505.04021</a>
-            </p>
-          </div>
+          <div class="pt-3 space-y-5">
+            <p class="text-xs font-mono uppercase tracking-widest text-white/40">Additional publications</p>
 
-          <div class="border-l-2 border-accent-500/60 pl-5">
-            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">Project · 2024–</p>
-            <h3 class="mt-2 text-lg font-medium leading-snug">Sim2Reason: Solving Physics Olympiad via Reinforcement Learning on Physics Simulators</h3>
-            <p class="mt-2 text-sm text-white/60">With CMU AI Common Sense Lab &middot;
-              <a href="https://sim2reason.github.io/" target="_blank" rel="noopener" class="link-underline text-white/80 hover:text-white">project page</a>
-            </p>
+            <div class="border-l-2 border-accent-500/60 pl-5">
+              <p class="text-xs font-mono uppercase tracking-widest text-accent-400">arXiv · 2025</p>
+              <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://arxiv.org/abs/2510.06664" target="_blank" rel="noopener" class="hover:text-accent-400 transition">ToolMem: Enhancing Multimodal Agents with Learnable Tool Capability Memory</a></h3>
+            </div>
+
+            <div class="border-l-2 border-accent-500/60 pl-5">
+              <p class="text-xs font-mono uppercase tracking-widest text-accent-400">IEEE TAFFC · 2025 · First author</p>
+              <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://doi.org/10.1109/TAFFC.2025.3559866" target="_blank" rel="noopener" class="hover:text-accent-400 transition">CorMulT: A Semi-supervised Modality Correlation-aware Multimodal Transformer</a></h3>
+            </div>
+
+            <div class="border-l-2 border-accent-500/60 pl-5">
+              <p class="text-xs font-mono uppercase tracking-widest text-accent-400">ACM CIKM · 2022 · First author</p>
+              <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://doi.org/10.1145/3511808.3557549" target="_blank" rel="noopener" class="hover:text-accent-400 transition">An Extreme Semi-Supervised Framework Based on Transformer for Network Intrusion Detection</a></h3>
+            </div>
           </div>
 
         </div>
