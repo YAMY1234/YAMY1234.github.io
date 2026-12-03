@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yangmin Li — Deep Learning Systems @ NVIDIA</title>
-  <meta name="description" content="Yangmin Li (YAMY) — Senior Deep Learning Algorithm Engineer at NVIDIA, contributing to LLM inference and serving systems. SGLang, TensorRT-LLM, Qwen3.8, Kimi K3, GB200/GB300, Rubin, Prism, kvcached, Sim2Reason." />
+  <title>Yangmin Li — LLM Inference Systems @ NVIDIA</title>
+  <meta name="description" content="Yangmin Li (YAMY) — Senior Deep Learning Algorithm Engineer at NVIDIA, co-leading SGLang performance engineering for frontier MoE models on GB200 / GB300 NVL72 and Vera Rubin: Day-0 enablement, asynchronous pipeline-parallel prefill, PD disaggregation, megakernels, and agentic performance optimization." />
   <meta name="author" content="Yangmin Li" />
-  <meta property="og:title" content="Yangmin Li — Deep Learning Systems @ NVIDIA" />
-  <meta property="og:description" content="LLM inference &amp; serving systems. SGLang, TensorRT-LLM, Qwen3.8, Kimi K3, Rubin, and agentic workload optimization." />
+  <meta property="og:title" content="Yangmin Li — LLM Inference Systems @ NVIDIA" />
+  <meta property="og:description" content="LLM inference &amp; serving systems: SGLang, TensorRT-LLM, GB300 / Vera Rubin, AsyncPP, PD disaggregation, megakernels, and agentic performance optimization." />
   <meta property="og:image" content="assets/avatar.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/avatar.png" />
@@ -93,15 +93,15 @@
     <div class="relative max-w-5xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
       <div class="flex flex-col-reverse md:flex-row md:items-center md:gap-12">
         <div class="flex-1">
-          <p class="font-mono text-xs tracking-widest uppercase text-accent-400 mb-5">Deep Learning Systems · LLM Inference</p>
+          <p class="font-mono text-xs tracking-widest uppercase text-accent-400 mb-5">LLM Inference · Agentic Performance Optimization</p>
           <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
             Yangmin Li
             <span class="block text-white/50 font-light text-2xl md:text-3xl mt-3">a.k.a. YAMY</span>
           </h1>
           <p class="mt-7 text-lg md:text-xl text-white/75 leading-relaxed max-w-2xl">
             Senior Deep Learning Algorithm Engineer at <span class="text-white font-medium">NVIDIA</span>,
-            working on <span class="text-accent-400">SGLang</span> &amp; <span class="text-accent-400">TensorRT-LLM</span> —
-            delivering fast, stable, and correct LLM inference across GB200 / GB300 and Rubin.
+            co-leading <span class="text-accent-400">SGLang</span> performance engineering for frontier MoE models —
+            from Day-0 enablement to the Pareto frontier on GB200 / GB300 NVL72 and Vera Rubin.
           </p>
           <p class="mt-4 text-base text-white/55 max-w-2xl">
             Previously CMU INI &amp; Tongji CS. I care about the intersection of engineering, optimization, and research with real-world impact.
@@ -142,20 +142,26 @@
       </div>
       <div class="md:col-span-2 space-y-5 text-ink-700 leading-relaxed text-[17px]">
         <p>
-          I&rsquo;m a Senior Deep Learning Algorithm Engineer at NVIDIA on the TensorRT-LLM / Inference team,
-          where I contribute to large-scale LLM inference and serving, from Day-0 model enablement and distributed-runtime
-          integration to GPU performance and correctness. A lot of my day-to-day lives inside
-          <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" class="text-ink-900 font-medium link-underline">SGLang</a>:
-          Qwen3.8 and Kimi K3 bring-up, PP / DCP / TP / EP serving, KV and Mamba-state transfer,
-          FP8 / NVFP4 MoE kernels, and agentic workload optimization across GB200 / GB300 NVL72 and Rubin.
+          I&rsquo;m a Senior Deep Learning Algorithm Engineer at NVIDIA, where I co-lead
+          <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" class="text-ink-900 font-medium link-underline">SGLang</a>
+          performance engineering for frontier MoE models on GB200 / GB300 NVL72 and Vera Rubin, spanning Day-0 model
+          enablement, serving-runtime architecture, GPU kernels, and rack-scale disaggregated serving. I designed fully
+          asynchronous pipeline-parallel prefill (AsyncPP) and SGLang&rsquo;s NVIDIA megakernel plugin layer, and I own
+          the PD staging buffer, ReplaySSM, and Qwen hybrid-model support.
         </p>
         <p>
-          On the side, I collaborate with LMSYS and UC Berkeley&rsquo;s
+          I also built the agentic optimization pipeline our work runs on: parallel coding-agent lanes take each lever from
+          speed-of-light analysis and profiling through microbenchmarks, noise-floor A/B tests, and accuracy gates to
+          upstream PRs, while I set targets and audit every verdict. It doubled Qwen3.5-397B low-latency interactivity
+          on GB300 in six days.
+        </p>
+        <p>
+          On the research side, I co-led <em>SEED</em> on memory-efficient hybrid LLMs, collaborate with LMSYS and
+          UC Berkeley&rsquo;s
           <a href="https://sky.cs.berkeley.edu/" target="_blank" rel="noopener" class="text-ink-900 font-medium link-underline">Sky Computing Lab</a>
-          on multi-LLM serving (<em>Prism</em>, <em>kvcached</em>),
-          and with CMU&rsquo;s AI Common Sense Lab under
+          on multi-LLM serving (<em>Prism</em>, <em>kvcached</em>), and work with CMU&rsquo;s AI Common Sense Lab under
           <a href="https://www.cs.cmu.edu/~dpathak/" target="_blank" rel="noopener" class="text-ink-900 font-medium link-underline">Deepak Pathak</a>
-          on physics-grounded reasoning (<em>Sim2Reason</em>) — turning physics simulators into infinite training environments for LLMs.
+          on physics-grounded reasoning (<em>Sim2Reason</em>).
         </p>
         <p>
           Before NVIDIA full-time, I was at CMU INI (M.S., 2023–2024), and Tongji University for my B.E. in CS.
@@ -172,39 +178,39 @@
         <div class="md:col-span-1">
           <p class="font-mono text-xs tracking-widest uppercase text-accent-400">02 — Now</p>
           <h2 class="mt-3 text-2xl md:text-3xl font-semibold tracking-tight">What I&rsquo;m working on</h2>
-          <p class="mt-3 text-white/55 text-sm">Updated 2026</p>
+          <p class="mt-3 text-white/55 text-sm">Updated Dec 2026</p>
         </div>
         <div class="md:col-span-2 space-y-6">
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Contributing to <span class="text-white font-medium">Qwen3.8 Day-0 support and Rubin optimization</span> in SGLang —
-              DCP GQA KV-head mapping, PP Mamba-pool sizing, Mooncake staging buffers, prefill-memory fixes,
-              and FP8 / NVFP4, MTP, PP / DCP, and PD recipes for 8K / 1K serving.
+              Running an <span class="text-white font-medium">agentic optimization pipeline</span> for SGLang —
+              Qwen3.5-397B low-latency AgentX from 606 to 1,235 tok/s/user (2.0×) in six days on GB300, and
+              2.3× / 2.1× max throughput for Kimi K3.1 Pro / Qwen3.8-Flash-Next on Vera Rubin.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Delivering the <span class="text-white font-medium">Kimi K3 Day-0 and PP-prefill roadmap</span> —
-              deep chunked-PP prefill, KDA state transfer, PP×DCP layer mapping, overlapped P2P scheduling,
-              and integrated PP-prefill with TP / DCP decode for disaggregated serving.
+              Driving <span class="text-white font-medium">AsyncPP</span> upstream —
+              fully asynchronous pipeline-parallel prefill as a model-agnostic PR series, with stage-local scheduling,
+              asynchronous bookkeeping, and back-pressured KV transfer across Kimi, GLM, Qwen, and DeepSeek.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Contributing to <span class="text-white font-medium">Qwen3.5 release stabilization and PD disaggregation</span> —
-              Mamba / GQA correctness, heterogeneous-TP KV and state transfer, GPU staging and ring allocation,
-              and NIXL / Mooncake transport improvements on GB200.
+              Building <span class="text-white font-medium">NVIDIA megakernels for SGLang</span> —
+              a plugin layer that keeps CUDA Graphs in SGLang while fused decode kernels live in a plugin, and moving
+              speculative-decoding host work into CUDA Graphs.
             </p>
           </div>
           <div class="flex gap-4">
             <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-400 flex-none"></span>
             <p class="text-white/80 leading-relaxed">
-              Working on <span class="text-white font-medium">agentic workload optimization</span> across SGLang AgentX
-              and AA-AgentPerf — pacing-correct clients, cache and state capacity, TP / DEP decode, PD serving,
-              and TensorRT-LLM&rsquo;s NVFP4 stack for large-scale agent workloads.
+              Scaling <span class="text-white font-medium">rack-scale disaggregated serving</span> on Vera Rubin —
+              PD disaggregation and Wide-EP with PP / DCP prefill, DEP decode, hierarchical KV caching, and speculative
+              decoding to push AgentX Pareto curves.
             </p>
           </div>
         </div>
@@ -221,149 +227,161 @@
 
     <div class="mt-12 grid md:grid-cols-2 gap-5">
 
-      <!-- Card: Qwen3.8 Day-0 and Rubin optimization -->
-      <a href="https://www.lmsys.org/blog/2026-08-12-qwen3-8-day0-support/" target="_blank" rel="noopener"
+      <!-- Card: Agentic optimization pipeline (featured) -->
+      <div class="md:col-span-2 p-7 md:p-9 rounded-2xl bg-ink-900 text-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-400 mb-3">SGLang · NVIDIA · 2026 · Featured</span>
+        <h3 class="text-2xl font-semibold tracking-tight">Agentic optimization pipeline</h3>
+        <p class="mt-3 text-white/75 text-[15px] leading-relaxed max-w-3xl">
+          Parallel coding-agent lanes take each performance lever from speed-of-light gap analysis and profiling through
+          microbenchmarks, noise-floor A/B tests, and accuracy gates to upstream PRs; I set the targets and audit every
+          verdict. A shared GPU pool, task claiming, and a Pareto ledger let engineers and their agents co-optimize
+          many model projects at once.
+        </p>
+        <div class="mt-6 grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-3xl font-bold text-accent-400">2.0×</p>
+            <p class="mt-1 text-sm text-white/65 leading-snug">Qwen3.5-397B low-latency AgentX in six days (606 → 1,235 tok/s/user, GB300)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-3xl font-bold text-accent-400">2.3×</p>
+            <p class="mt-1 text-sm text-white/65 leading-snug">Kimi K3.1 Pro AgentX max throughput on Vera Rubin (63.2K → 148.3K tok/s/GPU)</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+            <p class="text-3xl font-bold text-accent-400">2.1×</p>
+            <p class="mt-1 text-sm text-white/65 leading-snug">Qwen3.8-Flash-Next AgentX max throughput on Vera Rubin (299K → 632.9K tok/s/GPU)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · NVIDIA · 2025–2026</span>
+        <h3 class="text-xl font-semibold tracking-tight">Day-0 support for six frontier models</h3>
+        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
+          DeepSeek-V3.2, Qwen3.5, DeepSeek-V4, Kimi K3, Qwen3.8, and Kimi K3.1 Pro. Qwen3.8 recipes reached
+          <strong>5,126 tok/s/GPU</strong> at 8K / 1K, DeepSeek-V4 work fed the public <strong>5×</strong> GB300 stack, and
+          DeepSeek-R1 on GB300 NVL72 reached <strong>226.2 TPS/GPU</strong>.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a href="https://www.lmsys.org/blog/2026-08-12-qwen3-8-day0-support/" target="_blank" rel="noopener" class="text-ink-900 link-underline">Qwen3.8 →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://www.lmsys.org/blog/2026-07-27-kimi-k3-day0-support/" target="_blank" rel="noopener" class="text-ink-900 link-underline">Kimi K3 →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://pytorch.org/blog/serving-deepseek-v4-on-gb300-with-sglang-5x-higher-throughput-at-the-same-interactivity-since-day-0/" target="_blank" rel="noopener" class="text-ink-900 link-underline">DeepSeek-V4 →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://www.lmsys.org/blog/2026-02-20-gb300-inferencex/" target="_blank" rel="noopener" class="text-ink-900 link-underline">InferenceX →</a>
+        </div>
+      </div>
+
+      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · Owner · 2026</span>
+        <h3 class="text-xl font-semibold tracking-tight">Pipeline-parallel prefill &amp; AsyncPP</h3>
+        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
+          Own SGLang&rsquo;s PP prefill across Kimi, GLM, Qwen, and DeepSeek. Kimi K3 PP8 reached
+          <strong>5,958 input tok/s/GPU</strong> (1.64× TEP8); AsyncPP adds stage-local scheduling and back-pressured KV
+          transfer, and PP8 prefill gives <strong>1.31×</strong> TEP8+DCP8 on Kimi K3.1 Pro.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a href="https://github.com/sgl-project/sglang/issues/52619" target="_blank" rel="noopener" class="text-ink-900 link-underline">Roadmap →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://github.com/sgl-project/sglang/pull/32592" target="_blank" rel="noopener" class="text-ink-900 link-underline">Cookbook →</a>
+        </div>
+      </div>
+
+      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · Owner · 2026</span>
+        <h3 class="text-xl font-semibold tracking-tight">PD disaggregation: heterogeneous-TP staging buffer</h3>
+        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
+          A GPU staging buffer for heterogeneous-TP KV / state transfer: about <strong>1,000×</strong> fewer RDMA operations,
+          TP4→DEP4 from 300 to <strong>1,700+ TPS/GPU</strong>, <strong>4.9×</strong> Mooncake throughput, and up to
+          <strong>+64%</strong> NIXL throughput on GB200.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a href="https://github.com/sgl-project/sglang/pull/19890" target="_blank" rel="noopener" class="text-ink-900 link-underline">PR →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.10" target="_blank" rel="noopener" class="text-ink-900 link-underline">SGLang v0.5.10 →</a>
+        </div>
+      </div>
+
+      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · Co-owner · 2026</span>
+        <h3 class="text-xl font-semibold tracking-tight">Qwen hybrid models (Qwen3.5 / Qwen3.8)</h3>
+        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
+          Mamba / GQA correctness and hybrid-model performance across 40 merged PRs, including GDN prefill layout
+          (<strong>−82%</strong>) and an adaptive prefill delayer (up to <strong>1.96×</strong>). Led AgentX campaigns that took
+          Qwen3.5-397B on GB300 from 9 to 14 strict Pareto points and Qwen3.8-Flash-Next on Vera Rubin to
+          <strong>632.9K tok/s/GPU</strong>.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.9" target="_blank" rel="noopener" class="text-ink-900 link-underline">v0.5.9 →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen3.8" target="_blank" rel="noopener" class="text-ink-900 link-underline">Cookbook →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://github.com/SemiAnalysisAI/InferenceX/pull/2477" target="_blank" rel="noopener" class="text-ink-900 link-underline">AgentX →</a>
+        </div>
+      </div>
+
+      <a href="https://github.com/sgl-project/sglang/pull/35544" target="_blank" rel="noopener"
          class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · NVIDIA · 2026</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Qwen3.8 Day-0 support &amp; Rubin optimization</h3>
+            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · Owner · 2026</span>
+            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">ReplaySSM — speculative verification for GDN / Mamba</h3>
           </div>
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to DCP GQA KV-head mapping, PP Mamba-pool sizing, Mooncake staging buffers, and prefill-memory fixes;
-          delivered FP8 / NVFP4, MTP, PP / DCP, and PD recipes reaching <strong>5,126 tok/s/GPU</strong> at 8K / 1K.
-          Rubin bring-up work delivered up to <strong>46.7% higher TPS/GPU than GB300</strong> at matched concurrency.
+          Verifies drafts on linear-attention layers by replaying accepted inputs instead of storing per-draft states;
+          amortized checkpoint materialization adds <strong>+4.7%</strong> throughput on Qwen3.5-397B (GB300).
         </p>
-        <div class="mt-4 text-sm text-ink-900">LMSYS Day-0 blog →</div>
+        <div class="mt-4 text-sm text-ink-900">PR →</div>
       </a>
 
-      <!-- Card: Kimi K3 Day-0 and PP-prefill -->
-      <a href="https://www.lmsys.org/blog/2026-07-27-kimi-k3-day0-support/" target="_blank" rel="noopener"
-         class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · NVIDIA · 2026</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Kimi K3 Day-0 &amp; PP-prefill roadmap</h3>
-          </div>
-          <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </div>
+      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
+        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · NVIDIA-side owner · 2026</span>
+        <h3 class="text-xl font-semibold tracking-tight">NVIDIA megakernels for SGLang</h3>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to deep chunked-PP prefill, KDA state transfer, PP×DCP layer mapping, and overlapped P2P scheduling.
-          PP8 reached <strong>5,958 input tok/s/GPU</strong> while hiding <strong>91% of handoff latency</strong>;
-          integrated PP-prefill with TP / DCP decode for disaggregated serving.
+          A plugin layer that keeps CUDA Graphs in SGLang while fused kernels (low-M NVFP4 MoE, fused all-reduce, PDL) live
+          in a plugin. Moving speculative-decoding host work into CUDA Graphs took batch-1 decode from 706 to
+          <strong>1,292 tok/s/user (1.83×)</strong> on Qwen3.5-397B and <strong>+43.5%</strong> on DeepSeek-V4.1.
         </p>
-        <div class="mt-4 text-sm text-ink-900">LMSYS Day-0 blog →</div>
-      </a>
-
-      <!-- Card: Qwen3.5 stabilization and PD disaggregation -->
-      <a href="https://github.com/sgl-project/sglang/releases/tag/v0.5.10" target="_blank" rel="noopener"
-         class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · NVIDIA · 2026</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Qwen3.5 release stabilization &amp; PD disaggregation</h3>
-          </div>
-          <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a href="https://github.com/sgl-project/sglang/pull/44945" target="_blank" rel="noopener" class="text-ink-900 link-underline">PR →</a>
+          <span class="text-ink-700/30">·</span>
+          <a href="https://github.com/sgl-project/sgl-nvidia-mega" target="_blank" rel="noopener" class="text-ink-900 link-underline">sgl-nvidia-mega →</a>
         </div>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to Mamba / GQA correctness and heterogeneous-TP KV / state transfer.
-          GPU staging and ring allocation reduced RDMA operations by about <strong>1,000×</strong>, delivering
-          <strong>4.9× Mooncake throughput</strong> and up to <strong>64% higher NIXL throughput</strong> on GB200.
-        </p>
-        <div class="mt-4 text-sm text-ink-900">SGLang v0.5.10 release →</div>
-      </a>
+      </div>
 
-      <!-- Card: Agentic workload optimization -->
       <a href="https://artificialanalysis.ai/articles/aa-agentperf" target="_blank" rel="noopener"
          class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">SGLang · TensorRT-LLM · 2026</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Agentic workload optimization</h3>
+            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">TensorRT-LLM · 2026</span>
+            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Agentic serving benchmarks: AA-AgentPerf</h3>
           </div>
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Contributed to Qwen3.5 AgentX across pacing-correct clients, cache and state capacity, TP / DEP decode,
-          and PD serving; expanded the strict GB300 Pareto set from <strong>9 to 14 points</strong>.
-          Delivered TensorRT-LLM&rsquo;s NVFP4 stack for AA-AgentPerf at up to <strong>1,840 agents</strong>.
+          Tuned TensorRT-LLM&rsquo;s NVFP4 stack (6P / 1D PD, NIXL, attention-DP / EP8, DeepGEMM, MTP3) to sustain
+          <strong>1,840 agents</strong> (61.4K agents/MW), up to <strong>20×</strong> H200 agent capacity per MW.
         </p>
         <div class="mt-4 text-sm text-ink-900">AA-AgentPerf article →</div>
       </a>
 
-      <!-- Card: Prism -->
-      <a href="https://github.com/Multi-LLM/prism-research" target="_blank" rel="noopener"
-         class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">LMSYS × Berkeley Sky Lab · 2025–</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Prism — Multi-LLM serving on shared GPUs</h3>
-          </div>
-          <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </div>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Two-tier SLO-aware scheduler (global KV-pressure placement + GPU-local priority admission).
-          50+ LLMs concurrently on shared infra, <strong>2× cost reduction</strong> &amp; <strong>3.3× SLO attainment</strong>.
-        </p>
-        <div class="mt-4 flex flex-wrap gap-3 text-sm">
-          <span class="text-ink-700/60">arXiv 2505.04021</span>
-          <span class="text-ink-700/30">·</span>
-          <span class="text-ink-900">Multi-LLM/prism-research →</span>
-        </div>
-      </a>
-
-      <!-- Card: kvcached -->
       <a href="https://github.com/ovg-project/kvcached" target="_blank" rel="noopener"
          class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
         <div class="flex items-start justify-between gap-4">
           <div>
             <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">LMSYS × Berkeley Sky Lab · 2025–</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">kvcached — GPU virtual memory for KV cache</h3>
+            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">kvcached — elastic GPU memory for KV cache</h3>
           </div>
           <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </div>
         <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          OS-style virtual memory for LLM KV caches. CUDA virtual-memory APIs decouple physical from virtual GPU memory,
-          enabling elastic allocation and cross-model cache sharing. Integrated with SGLang &amp; vLLM.
+          OS-style virtual memory for LLM KV caches: CUDA virtual-memory APIs decouple physical from virtual GPU memory for
+          elastic, multi-model serving in SGLang and vLLM — <strong>2–28×</strong> lower TTFT, deployed on <strong>10K+ GPUs</strong>.
         </p>
-        <div class="mt-4 flex flex-wrap gap-3 text-sm">
-          <span class="text-ink-700/60">Apache 2.0</span>
-          <span class="text-ink-700/30">·</span>
-          <span class="text-ink-900">ovg-project/kvcached →</span>
-        </div>
+        <div class="mt-4 text-sm text-ink-900">ovg-project/kvcached →</div>
       </a>
-
-      <!-- Card: Sim2Reason -->
-      <a href="https://sim2reason.github.io/" target="_blank" rel="noopener"
-         class="card-hover group block p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">CMU AI Common Sense Lab · 2024–</span>
-            <h3 class="text-xl font-semibold tracking-tight group-hover:text-accent-500 transition">Sim2Reason — Solving Physics Olympiad via RL on simulators</h3>
-          </div>
-          <svg class="w-5 h-5 text-ink-700/40 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </div>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Procedurally generate MuJoCo scenes &amp; QA pairs through a DSL, then RL-finetune LLMs on synthetic supervision.
-          <strong>+10–15pp</strong> on IPhO Mechanics across model scales (Qwen2.5-32B: 19.8%→25.2%).
-          With Mihir Prabhudesai, Aryan Satpathy, Deepak Pathak, Katerina Fragkiadaki.
-        </p>
-        <div class="mt-4 flex gap-3 text-sm">
-          <span class="text-ink-900">sim2reason.github.io →</span>
-        </div>
-      </a>
-
-      <!-- Card: CorMulT -->
-      <div class="card-hover p-7 rounded-2xl border border-black/10 bg-white reveal">
-        <span class="chip inline-block uppercase font-mono text-accent-500 mb-3">CMU ADMIS Lab · TAFFC&rsquo;25</span>
-        <h3 class="text-xl font-semibold tracking-tight">CorMulT — Modality correlation-aware Transformer</h3>
-        <p class="mt-3 text-ink-700 text-[15px] leading-relaxed">
-          Semi-supervised model with modality-correlation contrastive learning for audio / image / text fusion.
-          Strong results on CMU-MOSEI. <em>First-author</em>, IEEE Transactions on Affective Computing 2025.
-        </p>
-      </div>
 
     </div>
   </section>
@@ -419,15 +437,23 @@
           <p class="text-xs font-mono uppercase tracking-widest text-white/40">Additional publications</p>
 
           <div class="border-l-2 border-accent-500/60 pl-5">
+            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">arXiv · 2026 · Co-first author</p>
+            <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://arxiv.org/abs/2611.06084" target="_blank" rel="noopener" class="hover:text-accent-400 transition">SEED: Shallow Encoding Emits Deep Memories</a></h3>
+            <p class="mt-2 text-sm text-white/60 leading-relaxed">Shallow prefill and low-rank recurrent state for hybrid LLMs: near-lossless on 11 official exams and 1.2–1.4× per-GPU throughput with SGLang on GB300.
+              <a href="https://latent-voyager-seed.static.hf.space" target="_blank" rel="noopener" class="text-accent-400 hover:text-accent-300 transition">Project →</a></p>
+          </div>
+          <div class="border-l-2 border-accent-500/60 pl-5">
+            <p class="text-xs font-mono uppercase tracking-widest text-accent-400">arXiv · 2026</p>
+            <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://arxiv.org/abs/2611.27376" target="_blank" rel="noopener" class="hover:text-accent-400 transition">Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training</a></h3>
+          </div>
+          <div class="border-l-2 border-accent-500/60 pl-5">
             <p class="text-xs font-mono uppercase tracking-widest text-accent-400">arXiv · 2025</p>
             <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://arxiv.org/abs/2510.06664" target="_blank" rel="noopener" class="hover:text-accent-400 transition">ToolMem: Enhancing Multimodal Agents with Learnable Tool Capability Memory</a></h3>
           </div>
-
           <div class="border-l-2 border-accent-500/60 pl-5">
             <p class="text-xs font-mono uppercase tracking-widest text-accent-400">IEEE TAFFC · 2025 · First author</p>
             <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://doi.org/10.1109/TAFFC.2025.3559866" target="_blank" rel="noopener" class="hover:text-accent-400 transition">CorMulT: A Semi-supervised Modality Correlation-aware Multimodal Transformer</a></h3>
           </div>
-
           <div class="border-l-2 border-accent-500/60 pl-5">
             <p class="text-xs font-mono uppercase tracking-widest text-accent-400">ACM CIKM · 2022 · First author</p>
             <h3 class="mt-2 text-base font-medium leading-snug"><a href="https://doi.org/10.1145/3511808.3557549" target="_blank" rel="noopener" class="hover:text-accent-400 transition">An Extreme Semi-Supervised Framework Based on Transformer for Network Intrusion Detection</a></h3>
@@ -451,8 +477,8 @@
             <span class="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-accent-500 ring-4 ring-white"></span>
             <p class="font-mono text-xs uppercase tracking-widest text-ink-700/60">Jan 2025 — Present</p>
             <h3 class="mt-1 text-lg font-semibold">NVIDIA — Senior Deep Learning Algorithm Engineer</h3>
-            <p class="text-sm text-ink-700/70">TensorRT-LLM · Deep Learning Inference · Santa Clara, CA</p>
-            <p class="mt-2 text-ink-700 text-[15px] leading-relaxed">Contributing to SGLang and TensorRT-LLM: Qwen3.8 / Kimi K3 Day-0 support, PP / DCP serving, Rubin bring-up, and AgentX optimization.</p>
+            <p class="text-sm text-ink-700/70">SGLang &amp; TensorRT-LLM · Deep Learning Inference · Santa Clara, CA</p>
+            <p class="mt-2 text-ink-700 text-[15px] leading-relaxed">Co-lead SGLang performance engineering for frontier MoE models on GB200 / GB300 NVL72 and Vera Rubin: Day-0 enablement, AsyncPP, PD disaggregation and Wide-EP, NVIDIA megakernels, speed-of-light modeling, and an agentic optimization pipeline.</p>
           </li>
 
           <li class="pl-6 pb-10 relative">
