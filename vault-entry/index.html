@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>保险库录入</title>
+<style>
+  :root { --bg: #f6f6f4; --card: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2de; --accent: #2a5bd7; --danger: #b3261e; --ok: #1f7a3a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --card: #1f1f22; --text: #ececef; --muted: #a0a0a8; --line: #333338; --accent: #7aa2ff; --danger: #ff8a80; --ok: #7ad19a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub, .hint { color: var(--muted); font-size: 14px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 14px; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+  label { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
+  .row { display: flex; gap: 8px; }
+  input { flex: 1; width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .eye { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 0 12px; font: inherit; }
+  button.primary { width: 100%; margin-top: 18px; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px; font: inherit; font-weight: 600; }
+  button:disabled { opacity: .5; }
+  .msg { margin-top: 12px; font-size: 15px; }
+  .err { color: var(--danger); }
+  .ok { color: var(--ok); }
+  .code { font: 700 28px ui-monospace, Menlo, monospace; letter-spacing: 2px; margin: 8px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>保险库录入</h1>
+  <div class="sub">值在这个页面里加密，只有你 Mac 上的保险库能解开。</div>
+  <section id="form" class="hidden">
+    <div id="what"></div>
+    <div class="mono" id="itemid"></div>
+    <div id="inputs"></div>
+    <button class="primary" id="send">加密并提交</button>
+    <div class="msg" id="msg"></div>
+  </section>
+  <section id="done" class="hidden">
+    <div class="ok">已提交。确认码：</div>
+    <div class="code" id="code"></div>
+    <div class="hint">回到飞书，卡片下面会出现一条带确认码的消息。确认码和这里一样，就在那条消息上点 👍 保存；不一样就点 👎。</div>
+  </section>
+  <section id="bad" class="hidden"><div class="err" id="badmsg"></div></section>
+</main>
+<script>
+"use strict";
+const MASKED = ["password", "otp", "token", "ssn", "bank_account", "bank_routing", "card_number", "card_cvv", "gov_id", "passport_number", "driver_license"];
+const $ = (id) => document.getElementById(id);
+const b64d = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+const b64e = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const utf8 = (s) => new TextEncoder().encode(s);
+
+function fail(text) {
+  $("form").classList.add("hidden");
+  $("bad").classList.remove("hidden");
+  $("badmsg").textContent = text;
+}
+
+let req;
+try {
+  req = JSON.parse(new TextDecoder().decode(b64d(location.hash.slice(1))));
+  if (req.v !== 1 || !Array.isArray(req.f) || !req.t || !req.k || !req.r) throw new Error("shape");
+} catch (e) {
+  req = null;
+  fail("链接不完整。请从飞书卡片上重新打开。");
+}
+const topicUrl = req ? req.r.replace(/\/+$/, "") + "/" + req.t : "";
+
+async function alreadyUsed() {
+  const r = await fetch(topicUrl + "/json?poll=1&since=all", { cache: "no-store" });
+  return (await r.text()).split("\n").some((l) => l.includes('"event":"message"'));
+}
+
+async function seal(values) {
+  const server = await crypto.subtle.importKey("raw", b64d(req.k), { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: server }, eph.privateKey, 256);
+  const ikm = await crypto.subtle.importKey("raw", shared, "HKDF", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "HKDF", hash: "SHA-256", salt: utf8(req.t), info: utf8("agentvault-entry-v1") },
+    ikm, { name: "AES-GCM", length: 256 }, false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const aad = utf8(req.t + "|" + req.id + "|" + req.f.map((f) => f[0]).join(","));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, key, utf8(JSON.stringify(values)));
+  const epk = await crypto.subtle.exportKey("raw", eph.publicKey);
+  return JSON.stringify({ v: 1, epk: b64e(epk), iv: b64e(iv), ct: b64e(ct) });
+}
+
+async function code(text) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", utf8(text)));
+  const hex = Array.from(h.slice(0, 3), (x) => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+  return hex.slice(0, 3) + "-" + hex.slice(3);
+}
+
+if (req) {
+  if (Date.now() / 1000 > req.exp) {
+    fail("这个链接已过期。请让 agent 重新发一次请求。");
+  } else if (!window.crypto || !crypto.subtle) {
+    fail("这个浏览器不支持页面内加密。请用系统浏览器打开（需要 https）。");
+  } else {
+    $("form").classList.remove("hidden");
+    $("what").textContent = (req.new ? "新条目：" : "更新已有条目：") + req.title;
+    $("itemid").textContent = req.id + " · " + new Date(req.exp * 1000).toLocaleTimeString() + " 前有效";
+    for (const [name, kind] of req.f) {
+      const label = document.createElement("label");
+      label.textContent = name + "（" + kind + "）";
+      const row = document.createElement("div");
+      row.className = "row";
+      const input = document.createElement("input");
+      input.dataset.field = name;
+      input.type = MASKED.includes(kind) ? "password" : "text";
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+      row.append(input);
+      if (input.type === "password") {
+        const eye = document.createElement("button");
+        eye.className = "eye";
+        eye.type = "button";
+        eye.textContent = "显示";
+        eye.onclick = () => { input.type = input.type === "password" ? "text" : "password"; eye.textContent = input.type === "password" ? "显示" : "隐藏"; };
+        row.append(eye);
+      }
+      $("inputs").append(label, row);
+    }
+  }
+}
+
+$("send").onclick = async () => {
+  const values = {};
+  for (const input of document.querySelectorAll("input[data-field]")) {
+    if (!input.value) { $("msg").className = "msg err"; $("msg").textContent = "每个字段都要填。"; return; }
+    values[input.dataset.field] = input.value;
+  }
+  $("send").disabled = true;
+  $("msg").className = "msg";
+  $("msg").textContent = "加密并提交中…";
+  try {
+    if (await alreadyUsed()) { fail("这个链接已经有人提交过了，不能再用。如果不是你提交的，请在飞书上点 👎。"); return; }
+    const sealed = await seal(values);
+    const r = await fetch(topicUrl, { method: "POST", body: sealed, cache: "no-store" });
+    if (!r.ok) throw new Error("relay " + r.status);
+    for (const input of document.querySelectorAll("input[data-field]")) input.value = "";
+    $("code").textContent = await code(sealed);
+    $("form").classList.add("hidden");
+    $("done").classList.remove("hidden");
+  } catch (e) {
+    $("send").disabled = false;
+    $("msg").className = "msg err";
+    $("msg").textContent = "提交失败，请稍后再试（" + e.message + "）。";
+  }
+};
+</script>
+</body>
+</html>
